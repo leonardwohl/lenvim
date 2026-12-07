@@ -30,7 +30,6 @@ in
       taplo
       dockerfile-language-server
       docker-compose-language-service
-      hadolint
       pyright
       ruff
       python3Packages.debugpy # provides debugpy-adapter for nvim-dap-python
