@@ -50,6 +50,25 @@ return {
     },
   },
 
+  -- Prose completion: friendly-snippets' markdown snippets (prefixes like "t", "n", "date")
+  -- match almost any word, and with the first item preselected <CR> accepted them.
+  -- In markdown: only links/tags/headings (obsidian-ls, marksman) and paths, nothing preselected.
+  {
+    "saghen/blink.cmp",
+    opts = {
+      sources = { per_filetype = { markdown = { "lsp", "path" } } },
+      completion = {
+        list = {
+          selection = {
+            preselect = function()
+              return vim.bo.filetype ~= "markdown"
+            end,
+          },
+        },
+      },
+    },
+  },
+
   -- Don't let prettier/markdownlint rewrite notes on save: every save is auto-pushed
   {
     "LazyVim/LazyVim",
