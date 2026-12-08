@@ -28,6 +28,9 @@ in
       prettier
       vscode-langservers-extracted
       taplo
+      marksman
+      markdownlint-cli2
+      markdown-toc
       dockerfile-language-server
       docker-compose-language-service
       hadolint
