@@ -9,6 +9,8 @@ return {
     "leonardwohl/mirari",
     dir = has_checkout and checkout or nil,
     ft = "yaml",
+    -- load on these too, so :MirariSetup works before any deck is open
+    cmd = { "MirariSetup", "MirariPreview", "MirariWatch", "MirariBuild", "MirariSheet", "MirariLint" },
     -- Under the Nix wrapper on Linux, nixpkgs' chromium is on PATH and Playwright's download
     -- can't run (NixOS), so skip it; mirari falls back to the system chromium.
     build = (wrapper.active and vim.fn.executable("chromium") == 1) and "npm install"
