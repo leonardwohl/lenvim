@@ -6,14 +6,18 @@ return {
   {
     "leonardwohl/scryvim",
     dir = has_checkout and checkout or nil,
+    branch = "main", -- track main, not tagged releases
+    version = false,
     lazy = false, -- plugin/ registers the deck filetype, so ft-based lazy loading can't trigger
     init = function()
-      vim.g.scryvim = { type_colors = true, icons = true, pane = { tags = true }, auto_open = true }
+      vim.g.scryvim = { type_colors = true, icons = true, pane = { tags = true, images = false } }
     end,
     keys = {
       { "<leader>ms", "<Plug>(scryvim-search)", desc = "Scryvim search" },
       { "<leader>mo", "<Plug>(scryvim-sort)", mode = { "n", "x" }, desc = "Scryvim sort" },
       { "<leader>mp", "<Plug>(scryvim-pane)", desc = "Scryvim pane" },
+      { "<leader>mP", "<Plug>(scryvim-printing)", desc = "Scryvim printing" },
+      { "<leader>mm", "<Plug>(scryvim-matches)", desc = "Scryvim matches" },
     },
   },
   {
