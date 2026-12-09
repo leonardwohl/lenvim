@@ -41,8 +41,12 @@ in
       bash-language-server
       shfmt
       shellcheck
+      nodejs # mirari (lazy.nvim build step and CLI)
     ]
-    ++ lib.optionals stdenv.hostPlatform.isLinux [ gcc ]; # macOS uses Xcode's cc
+    ++ lib.optionals stdenv.hostPlatform.isLinux [
+      gcc # macOS uses Xcode's cc
+      chromium # mirari renders with it where Playwright's download can't run; macOS uses Playwright's
+    ];
 
   # lombok, java-debug and java-test are jars, passed by path in wrap.nix.
   java = with pkgs; [

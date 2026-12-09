@@ -13,6 +13,9 @@ return {
       },
       -- Disable scroll animation
       scroll = { enabled = false },
+      -- Images in the terminal (kitty graphics protocol), for mirari's card previews.
+      -- doc = false keeps markdown/Obsidian notes as they are; set it true for inline images there.
+      image = { enabled = true, doc = { enabled = false } },
       -- Make picker case insensitive
       picker = {
         matcher = {
