@@ -13,8 +13,10 @@ return {
     cmd = { "MirariSetup", "MirariInit", "MirariSchema", "MirariPreview", "MirariWatch", "MirariBuild", "MirariSheet", "MirariLint" },
     -- Under the Nix wrapper on Linux, nixpkgs' chromium is on PATH and Playwright's download
     -- can't run (NixOS), so skip it; mirari falls back to the system chromium.
-    build = (wrapper.active and vim.fn.executable("chromium") == 1) and "npm install"
-      or "npm install && npx playwright install chromium",
+    -- npm ci, not npm install: install never rewrites package-lock.json, which lazy then
+    -- sees as a local change and refuses to update.
+    build = (wrapper.active and vim.fn.executable("chromium") == 1) and "npm ci --omit=dev"
+      or "npm ci --omit=dev && npx playwright install chromium",
     opts = {},
   },
 }
