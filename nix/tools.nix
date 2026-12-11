@@ -42,6 +42,7 @@ in
       shfmt
       shellcheck
       nodejs # mirari (lazy.nvim build step and CLI)
+      imagemagick # snacks.image identifies/converts images (mirari card previews)
     ]
     ++ lib.optionals stdenv.hostPlatform.isLinux [
       gcc # macOS uses Xcode's cc
